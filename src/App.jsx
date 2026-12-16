@@ -8,17 +8,6 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
-  const [emailCopied, setEmailCopied] = useState(false)
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('Kerbyarceno001@gmail.com')
-      setEmailCopied(true)
-      window.setTimeout(() => setEmailCopied(false), 2200)
-    } catch {
-      setEmailCopied(false)
-    }
-  }
 
   useEffect(() => {
     let animationFrame = 0
@@ -378,14 +367,6 @@ function App() {
                 <span>Email</span>
                 <strong>Kerbyarceno001@gmail.com</strong>
               </a>
-              <button
-                className="contact-copy"
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label={emailCopied ? 'Email copied' : 'Copy email address'}
-              >
-                {emailCopied ? 'Copied!' : 'Copy email'}
-              </button>
               <a
                 className="contact-item"
                 href="https://github.com/Kerbyarceno001-ui"

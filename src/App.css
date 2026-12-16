@@ -732,27 +732,6 @@
   gap: 12px;
 }
 
-.contact-copy {
-  min-width: 0;
-  align-self: stretch;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  color: var(--text);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-}
-
-.contact-copy:hover,
-.contact-copy:focus-visible {
-  border-color: var(--accent);
-  color: var(--text-h);
-  background: var(--accent-soft);
-}
-
 .contact-item {
   min-width: 0;
   display: block;
