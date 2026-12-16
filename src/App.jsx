@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import graduation from 'url:../public/graduation.jpg'
 
 const currentYear = new Date().getFullYear()
 const sectionIds = ['home', 'about', 'services', 'skills', 'work', 'content', 'contact']
@@ -169,7 +168,7 @@ function App() {
               <div className="art-photo-frame">
                 <img
                   className="art-photo"
-                  src={graduation}
+                  src="/graduation.jpg"
                   alt="Kerby Arienda wearing his graduation cap"
                 />
               </div>
