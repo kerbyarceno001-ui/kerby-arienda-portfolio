@@ -168,7 +168,7 @@ function App() {
               <div className="art-photo-frame">
                 <img
                   className="art-photo"
-                  src="/graduation.jpg"
+                  src="/portrait-cutout.png"
                   alt="Kerby Arienda wearing his graduation cap"
                 />
               </div>
