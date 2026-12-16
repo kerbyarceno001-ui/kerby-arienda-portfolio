@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kerby-arienda-portfolio
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
