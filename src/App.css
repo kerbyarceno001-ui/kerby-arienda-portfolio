@@ -22,7 +22,13 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+.header.is-scrolled {
+  border-bottom-color: var(--border);
   background: rgb(17 16 18 / 88%);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -57,6 +63,7 @@
 
 .nav-links a {
   min-height: 44px;
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 0 14px;
@@ -76,6 +83,24 @@
 .nav-links a[aria-current="location"] {
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.nav-links a::after {
+  height: 2px;
+  position: absolute;
+  right: 14px;
+  bottom: 5px;
+  left: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a[aria-current="location"]::after {
+  transform: scaleX(1);
 }
 
 .menu-toggle {
@@ -129,11 +154,15 @@
   display: block;
   color: var(--text-h);
   white-space: nowrap;
-  animation: hero-text-reveal 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: hero-text-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-section .hero-title-line-one {
+  animation-delay: 100ms;
 }
 
 .hero-section .hero-title-line-two {
-  animation-delay: 140ms;
+  animation-delay: 200ms;
 }
 
 .hero-section .hero-title-accent {
@@ -162,20 +191,32 @@
 
 .hero-eyebrow,
 .hero-intro,
-.hero-actions {
-  animation: hero-fade-up 650ms ease-out both;
+.hero-copy > .placeholder-note {
+  animation: hero-fade-up 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-eyebrow {
-  animation-delay: 80ms;
+  animation-delay: 0ms;
 }
 
 .hero-intro {
-  animation-delay: 420ms;
+  animation-delay: 300ms;
 }
 
-.hero-actions {
-  animation-delay: 540ms;
+.hero-actions > .button {
+  animation: hero-fade-up 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-actions > .button:first-child {
+  animation-delay: 400ms;
+}
+
+.hero-actions > .button:nth-child(2) {
+  animation-delay: 500ms;
+}
+
+.hero-copy > .placeholder-note {
+  animation-delay: 600ms;
 }
 
 .intro {
@@ -195,6 +236,7 @@
 
 .button {
   min-height: 50px;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -205,18 +247,60 @@
   font-size: 14px;
   font-weight: 800;
   text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease,
+    border-color 180ms ease;
 }
 
 .button.primary {
+  isolation: isolate;
+  overflow: hidden;
   color: #fff;
   background: var(--accent);
   box-shadow: 0 10px 24px rgb(150 34 40 / 24%);
 }
 
+.button.primary::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 32%) 50%,
+    transparent 70%
+  );
+  content: "";
+  opacity: 0;
+  transform: translateX(-120%);
+}
+
 .button.primary:hover {
-  transform: translateY(-2px);
   box-shadow: 0 14px 28px rgb(150 34 40 / 30%);
+}
+
+.button.primary:hover::before {
+  opacity: 1;
+  transform: translateX(120%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+.button.primary > span {
+  position: relative;
+  z-index: 1;
+}
+
+.button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+
+.hero-actions > .button:hover,
+.hero-actions > .button:active {
+  animation: none;
 }
 
 .button-secondary {
@@ -248,6 +332,14 @@
   display: grid;
   place-items: center;
   isolation: isolate;
+}
+
+.art-card-float {
+  width: 100%;
+  min-height: inherit;
+  display: grid;
+  place-items: center;
+  animation: hero-art-float 6s ease-in-out 1.1s infinite;
 }
 
 .hero-art::after {
@@ -311,7 +403,7 @@
   background: linear-gradient(145deg, #351e22, #111012 76%);
   box-shadow: 0 30px 70px rgb(50 14 18 / 32%);
   transform: rotate(5deg);
-  animation: hero-card-reveal 900ms cubic-bezier(0.2, 0.75, 0.25, 1) 180ms both;
+  animation: hero-card-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 
 .art-photo-frame {
@@ -387,6 +479,60 @@
   padding-block: 100px;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: 88px;
+}
+
+[data-reveal],
+[data-reveal-card] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible,
+[data-reveal-card].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow:not(.hero-eyebrow)::before {
+  width: 20px;
+  height: 1px;
+  flex: 0 0 20px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .eyebrow:not(.hero-eyebrow)::before {
+  transform: scaleX(1);
+}
+
+.services-grid > :nth-child(2),
+.skills-grid > :nth-child(2),
+.content-grid > :nth-child(2),
+.contact-links > :nth-child(2) {
+  --reveal-delay: 80ms;
+}
+
+.services-grid > :nth-child(3),
+.skills-grid > :nth-child(3),
+.content-grid > :nth-child(3),
+.contact-links > :nth-child(3) {
+  --reveal-delay: 160ms;
+}
+
+.services-grid > :nth-child(4),
+.skills-grid > :nth-child(4) {
+  --reveal-delay: 240ms;
+}
+
+.skills-grid > :nth-child(5) {
+  --reveal-delay: 320ms;
 }
 
 .about-grid {
@@ -536,13 +682,6 @@
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--surface);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-4px);
-  border-color: rgb(255 91 91 / 30%);
-  box-shadow: 0 14px 28px rgb(49 20 24 / 12%);
 }
 
 .skill-card h3 {
@@ -563,6 +702,32 @@
 .skill-details li {
   padding: 11px 0;
   border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-card.is-visible .skill-details li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-details li:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.skill-details li:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.skill-details li:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.skill-details li:nth-child(5) {
+  transition-delay: 320ms;
 }
 
 .skill-details li:last-child {
@@ -607,16 +772,28 @@
 .screenshot-placeholder {
   width: min(82%, 440px);
   min-height: 250px;
+  position: relative;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 10px;
   padding: 24px;
-  border: 1px dashed rgb(255 235 235 / 35%);
+  border: 1px dashed transparent;
   border-radius: 16px;
   color: var(--muted);
   background: rgb(17 16 18 / 55%);
   text-align: center;
+}
+
+.screenshot-placeholder::before {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgb(255 235 235 / 45%);
+  border-radius: inherit;
+  content: "";
+  opacity: 0.45;
+  pointer-events: none;
+  animation: placeholder-border-pulse 3s ease-in-out infinite;
 }
 
 .screenshot-placeholder-mark {
@@ -743,8 +920,31 @@
   text-decoration: none;
 }
 
-a.contact-item:hover {
-  border-color: var(--accent);
+.service-card,
+.skill-card,
+.content-card,
+.contact-item,
+.project-card {
+  transition-property: opacity, transform, border-color, box-shadow;
+  transition-duration: 650ms, 650ms, 220ms, 220ms;
+  transition-timing-function:
+    cubic-bezier(0.22, 1, 0.36, 1),
+    cubic-bezier(0.22, 1, 0.36, 1),
+    ease,
+    ease;
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+}
+
+.service-card:hover,
+.skill-card:hover,
+.content-card:hover,
+.contact-item:hover,
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(232 75 85 / 42%);
+  box-shadow: 0 14px 28px rgb(232 75 85 / 20%);
+  transition-duration: 220ms;
+  transition-delay: 0ms;
 }
 
 .contact-item span {
@@ -1108,8 +1308,34 @@ a.contact-item:hover {
   }
 }
 
+@keyframes hero-art-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes placeholder-border-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
 @media (hover: none) {
+  .service-card:hover,
   .skill-card:hover,
+  .content-card:hover,
+  .contact-item:hover,
+  .project-card:hover,
   .button:hover {
     transform: none;
   }
@@ -1119,10 +1345,44 @@ a.contact-item:hover {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
+  }
+
+  [data-reveal],
+  [data-reveal-card],
+  .skill-details li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .art-card,
+  .art-card-float,
+  .hero-section .hero-title-line,
+  .hero-eyebrow,
+  .hero-intro,
+  .hero-actions > .button,
+  .hero-copy > .placeholder-note {
+    opacity: 1;
+    transform: none;
+  }
+
+  .service-card:hover,
+  .skill-card:hover,
+  .content-card:hover,
+  .contact-item:hover,
+  .project-card:hover,
+  .button:not(:disabled):hover,
+  .button:not(:disabled):active {
+    transform: none;
+  }
+
+  .screenshot-placeholder::before {
+    opacity: 0.45;
+  }
+
+  .eyebrow:not(.hero-eyebrow)::before,
+  .hero-title-accent::after {
+    transform: scaleX(1);
   }
 }
